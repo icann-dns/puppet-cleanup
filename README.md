@@ -5,7 +5,6 @@
 
 1. [Description](#description)
 2. [Setup - The basics of getting started with cleanup](#setup)
-3. [Reference](#reference)
 
 ## Description
 

@@ -9,7 +9,7 @@
 
 ### cleanup
 
-Class: cleanup class. Intended to perform host cleanup operations.
+Module to clean up old files, cronjobs and packages
 
 #### Parameters
 
@@ -35,7 +35,7 @@ Default value: []
 
 Data type: `Optional[Array[String[1]]]`
 
-An array of cronjobs to packages
+An array of cronjobs to remove
 
 Default value: []
 

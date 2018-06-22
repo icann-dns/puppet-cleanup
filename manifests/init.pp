@@ -1,5 +1,3 @@
-# Class: cleanup class. Intended to perform host cleanup operations.
-#
 # @summary
 #   Module to clean up old files, cronjobs and packages
 #
@@ -8,7 +6,7 @@
 # @param cronjobs
 #   An array of cronjobs to remove
 # @param packages
-#   An array of cronjobs to packages
+#   An array of cronjobs to remove
 #
 class cleanup (
   Optional[Array[Stdlib::Absolutepath]] $files    = [],

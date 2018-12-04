@@ -6,12 +6,15 @@
 # @param cronjobs
 #   An array of cronjobs to remove
 # @param packages
-#   An array of cronjobs to remove
+#   An array of packages to remove
+# @param users
+#   An array of users to remove
 #
 class cleanup (
   Optional[Array[Stdlib::Absolutepath]] $files    = [],
   Optional[Array[String[1]]]            $cronjobs = [],
   Optional[Array[String[1]]]            $packages = [],
+  Optional[Array[String[1]]]            $users    = [],
 ) {
   # pkgng does not support purgable
   $packages_ensure = $facts['os']['family'] ? {
@@ -31,6 +34,11 @@ class cleanup (
   if ! empty($packages) {
     package { $packages:
       ensure => $packages_ensure,
+    }
+  }
+  if ! empty($users) {
+    user { $users:
+      ensure => absent,
     }
   }
   # I cant rember why we do this?

@@ -12,6 +12,10 @@ before_script:
   - rm Gemfile.lock || true
   - bundle install --path=${BUNDLE_PATH:-vendor/bundle}
 
+variables:
+  BEAKER_PUPPET_COLLECTION: puppet5
+  PUPPET_GEM_VERSION: "~> 5.0"
+
 lint:
   stage: rspec
   script:

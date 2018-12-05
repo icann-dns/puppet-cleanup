@@ -8,11 +8,11 @@
 
 ## Description
 
-This module is used to clean up old files, cron jobs and packages.  It also ensures that `/etc/default/unbound` is deleted on ubuntu version greater then 14.04, im not sure why!
+This module is used to clean up old files, cron jobs, packages and users.  It also ensures that `/etc/default/unbound` is deleted on ubuntu version greater then 14.04, im not sure why!
 
 ## Setup
 
-simply include the module and add the files, cronjobs and packages to remove to yaml
+simply include the module and add the files, cronjobs, packages and users to remove to yaml
 
 ```puppet
 include cleanup
@@ -27,5 +27,8 @@ cleanup::cronjobs:
 cleanup::packages:
 - foobar1
 - foobar2
+cleanup::users:
+- joe
+- mary
 ```
 

@@ -11,15 +11,22 @@
 #   An array of users to remove
 #
 class cleanup (
-  Optional[Array[Stdlib::Absolutepath]] $files    = [],
-  Optional[Array[String[1]]]            $cronjobs = [],
-  Optional[Array[String[1]]]            $packages = [],
-  Optional[Array[String[1]]]            $users    = [],
+  Optional[Array[Stdlib::Absolutepath]] $files       = [],
+  Optional[Array[Stdlib::Absolutepath]] $directories = [],
+  Optional[Array[String[1]]]            $cronjobs    = [],
+  Optional[Array[String[1]]]            $packages    = [],
+  Optional[Array[String[1]]]            $users       = [],
 ) {
   # pkgng does not support purgable
   $packages_ensure = $facts['os']['family'] ? {
     'Debian' => purged,
     default  => absent,
+  }
+  if ! empty($directories) {
+    file { $directories:
+      ensure => absent,
+      force  => true,
+    }
   }
   if ! empty($files) {
     file { $files:

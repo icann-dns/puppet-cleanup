@@ -5,6 +5,7 @@ describe 'cleanup' do
   let(:params) do
     {
       files: ['/foo/bar'],
+      directories: ['/foobar'],
       cronjobs: ['foobar'],
       packages: ['foobar'],
     }
@@ -25,7 +26,8 @@ describe 'cleanup' do
       end
       describe 'check default config' do
         it { is_expected.to compile.with_all_deps }
-        it { is_expected.to contain_file('/foo/bar').with_ensure('absent') }
+        it { is_expected.to contain_file('/foo/bar').with_ensure('absent').with_force(nil) }
+        it { is_expected.to contain_file('/foobar').with_ensure('absent').with_force(true) }
         it { is_expected.to contain_cron('foobar').with_ensure('absent') }
         it { is_expected.to contain_package('foobar').with_ensure(package_ensure) }
         if facts[:os]['name'] == 'Ubuntu' && facts[:os]['release']['major'] != '14.04'
@@ -40,8 +42,14 @@ describe 'cleanup' do
         context 'files' do
           before(:each) { params.merge!(files: ['/foo', '/bar']) }
           it { is_expected.to compile }
-          it { is_expected.to contain_file('/foo').with_ensure('absent') }
-          it { is_expected.to contain_file('/bar').with_ensure('absent') }
+          it { is_expected.to contain_file('/foo').with_ensure('absent').with_force(nil) }
+          it { is_expected.to contain_file('/bar').with_ensure('absent').with_force(nil) }
+        end
+        context 'directories' do
+          before(:each) { params.merge!(directories: ['/foo', '/bar']) }
+          it { is_expected.to compile }
+          it { is_expected.to contain_file('/foo').with_ensure('absent').with_force(true) }
+          it { is_expected.to contain_file('/bar').with_ensure('absent').with_force(true) }
         end
         context 'cronjobs' do
           before(:each) { params.merge!(cronjobs: ['foo', 'bar']) }
@@ -59,6 +67,10 @@ describe 'cleanup' do
       describe 'check bad type' do
         context 'files' do
           before(:each) { params.merge!(files: true) }
+          it { is_expected.to raise_error(Puppet::Error) }
+        end
+        context 'directories' do
+          before(:each) { params.merge!(directories: true) }
           it { is_expected.to raise_error(Puppet::Error) }
         end
         context 'cronjobs' do

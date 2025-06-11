@@ -48,12 +48,4 @@ class cleanup (
       ensure => absent,
     }
   }
-  # I cant rember why we do this?
-  if $facts['os']['name'] == 'Ubuntu' {
-    if $::facts['os']['release']['major'].versioncmp('14.04') > 0  {
-      file {'/etc/default/unbound':
-        ensure => absent;
-      }
-    }
-  }
 }
